@@ -1,0 +1,29 @@
+; Engine configuration file.
+; Close Encounters of the Worst Kind (Godot 4.8, Forward+).
+
+config_version=5
+
+[application]
+
+config/name="Close Encounters of the Worst Kind"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/use_taa=true
+environment/volumetric_fog/volume_size=96
+environment/volumetric_fog/volume_depth=96
+lights_and_shadows/positional_shadow/atlas_size=4096
