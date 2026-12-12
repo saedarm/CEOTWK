@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Pause (Esc / Start) with the Abandon Run modal open. Layout B over blurred run. Refs: Red Dead Redemption 2 pause. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.view { position:absolute; inset:-20px; background:url("scene.svg") 30% 60%/140% auto; }
+.menu { position:absolute; left:96px; top:240px; width:480px; }
+.stats { position:absolute; left:96px; top:96px; }
+.stats h1 { font-size:72px; }
+.carry { position:absolute; left:640px; top:240px; width:480px; padding:32px; }
+.carry .row { display:flex; justify-content:space-between; font-family:UIR; font-size:26px; color:var(--muted); margin-top:8px; }
+.carry .row b { font-family:UI; color:var(--text); font-weight:normal; }
+.modaldim { position:absolute; inset:0; background:rgba(4,12,6,.65); }
+.modal { position:absolute; left:560px; top:330px; width:800px; padding:48px; background:rgba(30,58,41,.98); border-top:1px solid rgba(255,255,255,.08); box-shadow:0 8px 60px rgba(0,0,0,.6); }
+.modal .body { margin-top:16px; }
+.keep { margin-top:24px; padding:16px 24px; box-shadow:inset 4px 0 0 var(--accent); background:rgba(4,12,6,.5); font-size:26px; }
+.keep small { display:block; font-family:UI; font-size:22px; letter-spacing:3px; color:var(--accent); }
+.mbtns { display:flex; justify-content:flex-end; gap:24px; margin-top:40px; }
+.mbtns .btn { margin:0; }
+</style></head><body>
+<div class="view blur"></div><div class="dim"></div>
+<div class="stats"><div class="label">Paused · Maple Hollow</div><h1>Extraction phase</h1></div>
+<div class="menu">
+  <div class="btn">Resume</div>
+  <div class="btn">Town Map</div>
+  <div class="btn">Settings</div>
+  <div class="gap"></div>
+  <div class="btn danger">Abandon Run</div>
+</div>
+<div class="carry panel">
+  <div class="label">Carrying</div>
+  <div class="row"><span>Backpack value</span><b>1,960 credits</b></div>
+  <div class="row"><span>Schematics</span><b>1</b></div>
+  <div class="row"><span>Abductee</span><b>Dale · 78%</b></div>
+</div>
+<div class="modaldim"></div>
+<div class="modal">
+  <h2>Abandon this run?</h2>
+  <div class="body">You count as dead. Everything you're carrying stays in Maple Hollow, and Dale walks home.</div>
+  <div class="keep"><small>Specimen Pouch comes home</small>Schematic · Probe Launcher</div>
+  <div class="mbtns">
+    <div class="btn outline focus scan">Keep Playing</div>
+    <div class="btn fill-danger">Abandon Run</div>
+  </div>
+</div>
+<div class="prompts"><span><span class="k a">A</span>Select</span><span><span class="k b">B</span>Cancel</span></div>
+</body></html>

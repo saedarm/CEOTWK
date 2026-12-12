@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- Mothership hub, Loadout tab with Specimen Pouch. Layout D + grid. Refs: Arc Raiders loadout, Escape from Tarkov stash. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.hull { position:absolute; inset:0; background:
+  radial-gradient(900px 500px at 30% 50%, rgba(137,162,87,.14), transparent 70%),
+  repeating-linear-gradient(90deg, rgba(190,220,127,.03) 0 2px, transparent 2px 96px),
+  linear-gradient(180deg, #071209, #040C06); }
+.tabs { position:absolute; left:96px; top:64px; display:flex; align-items:center; gap:8px; }
+.tab { font-family:UI; font-size:30px; text-transform:uppercase; letter-spacing:2px; padding:12px 24px; color:var(--muted); }
+.tab.on { color:var(--text); box-shadow:inset 0 -4px 0 var(--primary); }
+.tabs .k { margin:0 16px 0 0; } .tabs .k.r { margin:0 0 0 16px; }
+.col { position:absolute; top:176px; }
+.slot { background:rgba(30,58,41,.7); border:1px solid rgba(166,185,154,.18); display:flex; flex-direction:column; justify-content:flex-end; padding:12px 16px; position:relative; }
+.slot .t { font-family:UI; font-size:24px; text-transform:uppercase; }
+.slot .s { font-family:UIR; font-size:22px; color:var(--muted); }
+.slot .q { position:absolute; right:12px; top:8px; font-family:Display; font-size:24px; }
+.slot.empty { background:rgba(4,12,6,.5); border-style:dashed; }
+.slot.locked { background:rgba(4,12,6,.5); }
+.slot.locked .t, .slot.locked .s { opacity:.5; }
+.slot.focus { border:none; background:rgba(30,58,41,.96); }
+.grid { display:grid; gap:8px; }
+.pouch { box-shadow:inset 0 0 0 2px var(--accent); }
+.tag { display:inline-block; font-family:UI; font-size:22px; letter-spacing:3px; color:var(--bg); background:var(--accent); padding:2px 10px; margin-left:12px; vertical-align:middle; }
+.drop { position:absolute; right:96px; bottom:144px; width:400px; }
+.cheap { position:absolute; right:96px; bottom:248px; width:400px; display:flex; align-items:center; font-size:28px; text-transform:uppercase; }
+.sw { margin-left:auto; width:72px; height:36px; background:rgba(4,12,6,.7); position:relative; }
+.sw::after { content:""; position:absolute; left:4px; top:4px; width:28px; height:28px; background:var(--muted); }
+.risk { position:absolute; right:96px; top:176px; width:400px; padding:32px; }
+.risk .big { font-family:Display; font-size:56px; }
+.risk .row { display:flex; justify-content:space-between; font-family:UIR; font-size:26px; color:var(--muted); margin-top:8px; }
+.risk .row b { font-family:UI; color:var(--text); font-weight:normal; }
+</style></head><body>
+<div class="hull"></div>
+<div class="tabs"><span class="k lb">LB</span><span class="tab">Drop</span><span class="tab on">Loadout</span><span class="tab">Decks</span><span class="tab">Cargo Hold</span><span class="tab">Mutations</span><span class="k lb r">RB</span></div>
+<div class="money"><span><small>Credits</small>3,880</span><span><small>Mutation pts</small>2</span></div>
+
+<!-- equipment -->
+<div class="col" style="left:96px; width:560px;">
+  <div class="label" style="margin-bottom:16px">Equipped</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;">
+    <div class="slot" style="height:136px; grid-column:span 2"><span class="q">Lv 2</span><span class="t">Ray Carbine</span><span class="s">Primary · 30 rd</span></div>
+    <div class="slot" style="height:120px"><span class="t">Zap Pistol</span><span class="s">Sidearm</span></div>
+    <div class="slot" style="height:120px"><span class="t">Probe Knife</span><span class="s">Melee</span></div>
+    <div class="slot" style="height:120px"><span class="t">Bio-sight</span><span class="s">Power · 20 s</span></div>
+    <div class="slot" style="height:120px"><span class="t">Light Snuff</span><span class="s">Power · 35 s</span></div>
+  </div>
+  <div class="label" style="margin:32px 0 16px">Gadgets</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="slot" style="height:104px"><span class="q">×2</span><span class="t">Decoy</span></div>
+    <div class="slot" style="height:104px"><span class="q">×3</span><span class="t">Goo Medkit</span></div>
+    <div class="slot empty" style="height:104px"><span class="s">Empty</span></div>
+  </div>
+</div>
+
+<!-- pouch + backpack -->
+<div class="col" style="left:720px; width:600px;">
+  <div class="label" style="margin-bottom:16px">Specimen Pouch <span class="tag">KEPT ON DEATH</span></div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="slot focus scan pouch" style="height:136px"><span class="q">×1</span><span class="t">Schematic</span><span class="s">Probe Launcher</span></div>
+    <div class="slot locked" style="height:136px"><span class="t">Locked</span><span class="s">Bio Lab Lv 2</span></div>
+    <div class="slot locked" style="height:136px"><span class="t">Locked</span><span class="s">Bio Lab Lv 3</span></div>
+  </div>
+  <div class="label" style="margin:32px 0 16px">Backpack · 6 / 12</div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="slot" style="height:96px"><span class="q">×60</span><span class="s">Ray cells</span></div>
+    <div class="slot" style="height:96px"><span class="q">×20</span><span class="s">Zap cells</span></div>
+    <div class="slot" style="height:96px"><span class="q">×4</span><span class="s">Copper wire</span></div>
+    <div class="slot" style="height:96px"><span class="s">Police radio</span></div>
+    <div class="slot" style="height:96px"><span class="q">×2</span><span class="s">Duct tape</span></div>
+    <div class="slot" style="height:96px"><span class="s">Garage remote</span></div>
+    <div class="slot empty" style="height:96px"></div><div class="slot empty" style="height:96px"></div>
+    <div class="slot empty" style="height:96px"></div><div class="slot empty" style="height:96px"></div>
+    <div class="slot empty" style="height:96px"></div><div class="slot empty" style="height:96px"></div>
+  </div>
+</div>
+
+<div class="risk panel">
+  <div class="label">At risk this drop</div>
+  <div class="big">1,960 <span style="font-size:28px;color:var(--muted)">credits</span></div>
+  <div class="row"><span>Lost if you die</span><b>Weapons, gadgets, backpack</b></div>
+  <div class="row"><span>Kept if you die</span><b style="color:var(--accent)">Pouch: 1 schematic</b></div>
+</div>
+<div class="cheap"><span>Cheap Drop</span><span class="sw"></span></div>
+<div class="drop"><div class="btn hero">Drop In<span class="sub">Threat 2</span></div></div>
+<div class="help">Specimen Pouch: one item or one stack comes home even if you die. No weapons. Cheap Drop gives free gear but no pouch.</div>
+<div class="prompts"><span><span class="k a">A</span>Swap</span><span><span class="k x">X</span>Send to hold</span><span><span class="k b">B</span>Back</span></div>
+</body></html>

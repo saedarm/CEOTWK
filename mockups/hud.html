@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- In-run HUD, extraction phase. Corners only. Refs: Arc Raiders, Hunt: Showdown. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.view { position:absolute; inset:0; background:url("scene.svg") 30% 60%/140% auto; filter:brightness(.8); }
+.vign { position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.75) 100%); }
+.flash { position:absolute; left:760px; top:380px; width:600px; height:600px; background:radial-gradient(circle, rgba(255,240,200,.16), transparent 65%); }
+/* bio-sight ghost through wall */
+.ghost { position:absolute; left:470px; top:520px; width:70px; height:180px; }
+.ghost i { position:absolute; background:#E0604A; box-shadow:0 0 24px #E0604A; opacity:.75; }
+.plate { background:rgba(30,58,41,.62); padding:16px 24px; }
+.tl { position:absolute; left:96px; top:64px; width:560px; }
+.obj { font-family:Display; font-size:34px; text-transform:uppercase; margin-top:6px; }
+.objs { font-family:UIR; font-size:24px; color:var(--muted); margin-top:4px; }
+.heat { display:flex; gap:6px; margin-top:16px; align-items:center; }
+.heat i { width:48px; height:10px; background:rgba(4,12,6,.6); }
+.heat i.on { background:var(--danger); }
+.heat span { font-family:UI; font-size:22px; letter-spacing:3px; color:var(--danger); margin-left:12px; text-transform:uppercase; }
+.tr { position:absolute; right:96px; top:64px; text-align:right; }
+.beam { font-family:Display; font-size:44px; }
+.beam small { font-family:UI; font-size:22px; letter-spacing:3px; color:var(--muted); display:block; }
+.arrow { display:inline-block; width:0; height:0; border-left:12px solid transparent; border-right:12px solid transparent; border-bottom:20px solid var(--accent); transform:rotate(35deg); margin-right:12px; }
+.call { position:absolute; right:96px; top:232px; width:480px; padding:20px 24px; box-shadow:inset 4px 0 0 var(--accent); background:rgba(30,58,41,.82); }
+.call .who { font-family:UI; font-size:22px; letter-spacing:3px; color:var(--accent); text-transform:uppercase; }
+.call .say { font-family:UIR; font-size:26px; margin-top:6px; }
+.bl { position:absolute; left:96px; bottom:64px; width:480px; }
+.hb { display:flex; align-items:center; gap:16px; margin-top:12px; }
+.hb .n { font-family:Display; font-size:32px; width:72px; }
+.hb .bar { flex:1; height:16px; }
+.dale { font-family:UI; font-size:24px; display:flex; justify-content:space-between; }
+.dale span { color:var(--muted); font-family:UIR; }
+.br { position:absolute; right:96px; bottom:64px; display:flex; gap:16px; align-items:flex-end; }
+.pw { width:104px; height:104px; background:rgba(30,58,41,.62); position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.pw b { font-family:Display; font-size:30px; font-weight:normal; }
+.pw span { font-family:UI; font-size:22px; color:var(--muted); }
+.pw .cd { position:absolute; left:0; right:0; bottom:0; background:rgba(4,12,6,.7); }
+.pw .key { position:absolute; top:6px; left:8px; font-family:UI; font-size:22px; color:var(--muted); }
+.ammo { width:240px; text-align:right; }
+.ammo .m { font-family:Display; font-size:72px; line-height:1; }
+.ammo .m small { font-size:36px; color:var(--muted); }
+.ammo .w { font-family:UI; font-size:22px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; }
+.cross { position:absolute; left:952px; top:532px; width:16px; height:16px; }
+.cross::before, .cross::after { content:""; position:absolute; background:var(--text); opacity:.85; }
+.cross::before { left:7px; top:0; width:2px; height:16px; } .cross::after { top:7px; left:0; height:2px; width:16px; }
+.dmg { position:absolute; left:0; top:340px; width:80px; height:400px; background:radial-gradient(ellipse at left, rgba(224,96,74,.55), transparent 70%); }
+</style></head><body>
+<div class="view"></div><div class="flash"></div><div class="vign"></div><div class="dmg"></div>
+<div class="ghost"><i style="left:22px;top:0;width:28px;height:28px;border-radius:50%"></i><i style="left:14px;top:34px;width:44px;height:72px;border-radius:12px"></i><i style="left:16px;top:108px;width:16px;height:66px"></i><i style="left:40px;top:108px;width:16px;height:66px"></i></div>
+<div class="cross"></div>
+
+<div class="tl plate">
+  <div class="label">Extraction phase · 04:12</div>
+  <div class="obj">Reach a beam with Dale</div>
+  <div class="objs">2 beams lit · hunter tracking your scent</div>
+  <div class="heat"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><span>Police sweep</span></div>
+</div>
+
+<div class="tr plate"><div class="beam"><span class="arrow"></span>180 m<small>Nearest beam · Elm St</small></div></div>
+
+<div class="call"><div class="who">◉ Mothership calling</div><div class="say">"Commander says if you pass a Skyline, grab him a three-way. Over."</div></div>
+
+<div class="bl plate">
+  <div class="dale">Dale <span>in tractor bubble · −25% speed</span></div>
+  <div class="hb"><span class="n" style="font-size:22px;font-family:UI;color:var(--muted)">DALE</span><div class="bar"><i style="width:78%;background:var(--warm)"></i></div></div>
+  <div class="hb"><span class="n" style="color:var(--text)">62</span><div class="bar"><i style="width:62%;background:var(--success)"></i></div></div>
+  <div class="hb"><span class="n" style="font-size:22px;font-family:UI;color:var(--muted)">SHIELD</span><div class="bar"><i style="width:30%;background:var(--accent)"></i></div></div>
+</div>
+
+<div class="br">
+  <div class="pw scan"><span class="key">Q</span><b>✺</b><span>Bio-sight</span></div>
+  <div class="pw"><span class="key">E</span><b>14</b><span>Snuff</span><div class="cd" style="height:40%"></div></div>
+  <div class="plate ammo"><div class="m">24<small> / 60</small></div><div class="w">Ray Carbine</div></div>
+</div>
+</body></html>

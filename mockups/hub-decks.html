@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Mothership hub, Decks tab. Layout D (top tabs) + persistent Drop In. Refs: Apex Legends, Arc Raiders workshop. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.hull { position:absolute; inset:0; background:
+  radial-gradient(900px 500px at 70% 40%, rgba(137,162,87,.16), transparent 70%),
+  repeating-linear-gradient(90deg, rgba(190,220,127,.03) 0 2px, transparent 2px 96px),
+  linear-gradient(180deg, #071209, #040C06); }
+.tabs { position:absolute; left:96px; top:64px; display:flex; align-items:center; gap:8px; }
+.tab { font-family:UI; font-size:30px; text-transform:uppercase; letter-spacing:2px; padding:12px 24px; color:var(--muted); }
+.tab.on { color:var(--text); box-shadow:inset 0 -4px 0 var(--primary); }
+.tabs .k { margin:0 16px 0 0; } .tabs .k.r { margin:0 0 0 16px; }
+.decks { position:absolute; left:96px; top:176px; width:480px; }
+.deck { height:88px; padding:0 24px; display:flex; align-items:center; gap:16px; }
+.deck + .deck { margin-top:8px; }
+.deck .n { font-family:UI; font-size:32px; text-transform:uppercase; }
+.deck .lv { margin-left:auto; display:flex; gap:6px; }
+.deck .lv i { width:24px; height:10px; background:rgba(166,185,154,.25); }
+.deck .lv i.f { background:var(--primary); }
+.deck.focus { background:rgba(30,58,41,.92); transform:translateX(6px); }
+.deck.stub .n { color:var(--muted); opacity:.55; }
+.detail { position:absolute; left:640px; top:176px; width:720px; padding:40px; height:760px; }
+.detail .lvl { font-family:Display; font-size:26px; color:var(--accent); letter-spacing:3px; margin-top:4px; }
+.reqs { margin-top:32px; }
+.req { display:flex; align-items:center; height:64px; border-bottom:1px solid rgba(166,185,154,.15); font-size:28px; }
+.req .ic { width:40px; height:40px; background:rgba(4,12,6,.6); margin-right:20px; display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--muted); }
+.req .c { margin-left:auto; font-family:Display; font-size:30px; }
+.req .c.ok { color:var(--success); } .req .c.no { color:var(--danger); }
+.where { font-family:UIR; font-size:22px; color:var(--muted); margin-left:16px; }
+.upg { position:absolute; left:40px; right:40px; bottom:40px; height:72px; display:flex; align-items:center; justify-content:center; font-family:Display; font-size:32px; text-transform:uppercase;
+  box-shadow:inset 0 0 0 2px var(--secondary); color:var(--muted); }
+.unlocks { position:absolute; left:1424px; top:176px; width:400px; padding:32px; }
+.unlock { margin-top:20px; }
+.unlock b { display:block; font-family:UI; font-size:28px; font-weight:normal; }
+.unlock span { font-family:UIR; font-size:22px; color:var(--muted); }
+.drop { position:absolute; right:96px; bottom:144px; width:400px; }
+</style></head><body>
+<div class="hull"></div>
+<div class="tabs"><span class="k lb">LB</span><span class="tab">Drop</span><span class="tab">Loadout</span><span class="tab on">Decks</span><span class="tab">Cargo Hold</span><span class="tab">Mutations</span><span class="k lb r">RB</span></div>
+<div class="money"><span><small>Credits</small>3,880</span><span><small>Mutation pts</small>2</span></div>
+
+<div class="decks">
+  <div class="deck"><span class="n">Fabricator</span><span class="lv"><i class="f"></i></span></div>
+  <div class="deck focus scan"><span class="n">Armory</span><span class="lv"><i class="f"></i><i class="f"></i><i></i></span></div>
+  <div class="deck"><span class="n">Bio Lab</span><span class="lv"><i class="f"></i><i></i><i></i></span></div>
+  <div class="deck"><span class="n">Med Bay</span><span class="lv"><i class="f"></i><i></i><i></i></span></div>
+  <div class="deck"><span class="n">Gadget Lab</span><span class="lv"><i></i><i></i><i></i></span></div>
+  <div class="deck"><span class="n">Recycler</span><span class="lv"><i class="f"></i><i></i><i></i></span></div>
+</div>
+
+<div class="detail panel">
+  <div class="label">Armory</div>
+  <h1>Upgrade to Level 3</h1>
+  <div class="lvl">CURRENTLY LV 2</div>
+  <div class="reqs">
+    <div class="req"><span class="ic">⌁</span>Police Radio<span class="where">cruisers, police station</span><span class="c ok">3 / 3</span></div>
+    <div class="req"><span class="ic">◎</span>Microwave<span class="where">kitchens</span><span class="c ok">2 / 2</span></div>
+    <div class="req"><span class="ic">≈</span>Copper Wire<span class="where">garages, sheds</span><span class="c no">6 / 10</span></div>
+    <div class="req"><span class="ic">✦</span>Hunter Plating<span class="where">dead alien hunters</span><span class="c no">0 / 2</span></div>
+    <div class="req"><span class="ic">¢</span>Credits<span class="c ok">2,500</span></div>
+  </div>
+  <div class="upg">Need 4 Copper Wire, 2 Hunter Plating</div>
+</div>
+
+<div class="unlocks panel">
+  <div class="label">Lv 3 unlocks</div>
+  <div class="unlock"><b>Disintegrator Rifle</b><span>Heavy. Kills hunters in 3 hits.</span></div>
+  <div class="unlock"><b>Probe Launcher</b><span>Sticks, then tracks the target.</span></div>
+  <div class="unlock"><b>Rifle Ammo crafting</b><span>12 per Copper Wire.</span></div>
+</div>
+
+<div class="drop"><div class="btn hero">Drop In<span class="sub">Threat 2</span></div></div>
+<div class="help">Track the missing items and they get a marker on your next drop.</div>
+<div class="prompts"><span><span class="k a">A</span>Select</span><span><span class="k y">Y</span>Track items</span><span><span class="k b">B</span>Back</span></div>
+</body></html>

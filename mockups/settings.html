@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Settings, Audio tab. Top tabs + label-left/control-right rows. Refs: Halo Infinite, Doom Eternal options. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.tabs { position:absolute; left:96px; top:176px; display:flex; align-items:center; gap:8px; }
+.tab { font-family:UI; font-size:30px; text-transform:uppercase; letter-spacing:2px; padding:12px 24px; color:var(--muted); }
+.tab.on { color:var(--text); box-shadow:inset 0 -4px 0 var(--primary); }
+.tabs .k { margin:0 16px 0 0; } .tabs .k.r { margin:0 0 0 16px; }
+.rows { position:absolute; left:96px; top:280px; width:1100px; }
+.row { height:72px; display:flex; align-items:center; padding:0 24px; font-size:30px; text-transform:uppercase; }
+.row + .row { margin-top:8px; }
+.row.focus { background:rgba(30,58,41,.92); transform:translateX(6px); }
+.ctl { margin-left:auto; width:480px; display:flex; align-items:center; gap:24px; }
+.sl { flex:1; height:8px; background:rgba(166,185,154,.25); position:relative; }
+.sl i { position:absolute; left:0; top:0; bottom:0; background:var(--primary); }
+.sl b { position:absolute; top:-10px; width:12px; height:28px; background:var(--text); }
+.val { width:64px; text-align:right; font-family:Display; font-size:30px; }
+.tg { width:72px; height:36px; background:var(--primary); position:relative; margin-left:auto; }
+.tg::after { content:""; position:absolute; right:4px; top:4px; width:28px; height:28px; background:var(--on-primary); }
+.step { font-family:UI; font-size:28px; display:flex; gap:24px; margin-left:auto; color:var(--muted); }
+.step b { color:var(--text); font-weight:normal; width:200px; text-align:center; }
+.grp { height:24px; }
+.reset { color:var(--muted); }
+.bg { position:absolute; inset:0; background:url("scene.svg") center/cover; filter:blur(10px) brightness(.5); }
+</style></head><body>
+<div class="bg"></div><div class="dim"></div>
+<div style="position:absolute;left:96px;top:64px"><h1>Settings</h1></div>
+<div class="tabs"><span class="k lb">LB</span><span class="tab">Game</span><span class="tab">Video</span><span class="tab on">Audio</span><span class="tab">Controls</span><span class="tab">Accessibility</span><span class="k lb r">RB</span></div>
+<div class="rows">
+  <div class="row">Master<div class="ctl"><div class="sl"><i style="width:80%"></i><b style="left:80%"></b></div><span class="val">80</span></div></div>
+  <div class="row">Music<div class="ctl"><div class="sl"><i style="width:55%"></i><b style="left:55%"></b></div><span class="val">55</span></div></div>
+  <div class="row">Effects<div class="ctl"><div class="sl"><i style="width:90%"></i><b style="left:90%"></b></div><span class="val">90</span></div></div>
+  <div class="row focus scan">Mothership calls<div class="ctl"><div class="sl"><i style="width:100%"></i><b style="left:calc(100% - 12px)"></b></div><span class="val">100</span></div></div>
+  <div class="row">Menu sounds<div class="ctl"><div class="sl"><i style="width:60%"></i><b style="left:60%"></b></div><span class="val">60</span></div></div>
+  <div class="grp"></div>
+  <div class="row">Call frequency<div class="step">‹<b>Normal</b>›</div></div>
+  <div class="row">Mute when unfocused<span class="tg"></span></div>
+  <div class="grp"></div>
+  <div class="row reset">Reset to defaults</div>
+</div>
+<div class="help">Volume of the phone calls from the mothership. Calls only play when nothing has spotted you for 20 seconds.</div>
+<div class="prompts"><span><span class="k a">A</span>Select</span><span><span class="k b">B</span>Back</span></div>
+</body></html>

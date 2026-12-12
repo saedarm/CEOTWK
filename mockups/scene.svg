@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020604"/>
+      <stop offset=".55" stop-color="#0A1A10"/>
+      <stop offset="1" stop-color="#0E2015"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1420" cy="120" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BEDC7F" stop-opacity=".55"/>
+      <stop offset=".35" stop-color="#89A257" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#89A257" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8F5A0" stop-opacity=".75"/>
+      <stop offset=".7" stop-color="#BEDC7F" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#BEDC7F" stop-opacity=".05"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0" cy="0" r="1">
+      <stop offset="0" stop-color="#FFD9A0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FA88A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8FA88A" stop-opacity=".22"/>
+    </linearGradient>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <!-- stars -->
+  <g fill="#EEFFCC" opacity=".5">
+    <circle cx="210" cy="90" r="1.5"/><circle cx="480" cy="160" r="1.2"/><circle cx="760" cy="70" r="1.6"/>
+    <circle cx="980" cy="190" r="1"/><circle cx="1120" cy="60" r="1.4"/><circle cx="1720" cy="210" r="1.2"/>
+    <circle cx="1850" cy="80" r="1.6"/><circle cx="640" cy="260" r="1"/><circle cx="340" cy="300" r="1.1"/>
+  </g>
+  <!-- mothership -->
+  <g transform="translate(1420 140)">
+    <ellipse rx="210" ry="34" fill="#0C1A10"/>
+    <ellipse rx="210" ry="34" fill="none" stroke="#4D8061" stroke-width="2" opacity=".7"/>
+    <ellipse cy="-22" rx="84" ry="30" fill="#132A1C"/>
+    <g fill="#BEDC7F"><circle cx="-150" cy="6" r="5"/><circle cx="-90" cy="14" r="5"/><circle cx="-30" cy="18" r="5"/><circle cx="30" cy="18" r="5"/><circle cx="90" cy="14" r="5"/><circle cx="150" cy="6" r="5"/></g>
+  </g>
+  <!-- beam -->
+  <polygon points="1360,170 1480,170 1620,930 1220,930" fill="url(#beam)" filter="url(#blur3)"/>
+  <!-- tree line -->
+  <path d="M0 640 L40 600 L70 630 L110 570 L150 625 L190 590 L230 640 L270 585 L320 630 L360 560 L410 625 L450 595 L500 640 L540 600 L590 630 L640 575 L690 630 L740 600 L790 640 L840 590 L900 630 L950 570 L1000 630 L1060 600 L1110 640 L1160 590 L1220 630 L1280 585 L1340 640 L1700 640 L1740 590 L1790 630 L1840 575 L1880 625 L1920 600 L1920 1080 L0 1080 Z" fill="#06110A"/>
+  <!-- houses -->
+  <g fill="#081409">
+    <path d="M120 760 L120 640 L250 560 L380 640 L380 760 Z"/>
+    <path d="M470 770 L470 670 L560 610 L650 670 L650 770 Z"/>
+    <path d="M760 780 L760 650 L900 575 L1040 650 L1040 780 Z"/>
+    <rect x="1040" y="700" width="120" height="80"/>
+    <path d="M1640 780 L1640 660 L1760 590 L1880 660 L1880 780 Z"/>
+  </g>
+  <g fill="#FFC870" opacity=".85">
+    <rect x="160" y="680" width="34" height="30"/><rect x="300" y="680" width="34" height="30" opacity=".3"/>
+    <rect x="510" y="700" width="28" height="26" opacity=".25"/>
+    <rect x="800" y="690" width="36" height="32"/><rect x="960" y="690" width="36" height="32" opacity=".2"/>
+    <rect x="1690" y="700" width="34" height="30" opacity=".6"/>
+  </g>
+  <!-- street + lamp -->
+  <path d="M0 860 L1920 820 L1920 1080 L0 1080 Z" fill="#050C07"/>
+  <path d="M0 930 L1920 900" stroke="#1E3A29" stroke-width="3" stroke-dasharray="60 50"/>
+  <rect x="660" y="600" width="8" height="260" fill="#0C1A10"/>
+  <rect x="640" y="596" width="60" height="8" fill="#0C1A10"/>
+  <ellipse cx="694" cy="830" rx="160" ry="60" fill="url(#lamp)"/>
+  <polygon points="684,606 704,606 800,850 590,850" fill="#FFD9A0" opacity=".08"/>
+  <!-- abductee in beam -->
+  <g transform="translate(1420 440) rotate(-18)" fill="#0A140C">
+    <circle cy="-70" r="16"/><rect x="-16" y="-54" width="32" height="64" rx="10"/>
+    <rect x="-16" y="8" width="12" height="52" transform="rotate(-12)"/><rect x="4" y="8" width="12" height="52" transform="rotate(14)"/>
+    <rect x="-40" y="-50" width="12" height="44" transform="rotate(-40 -34 -50)"/><rect x="28" y="-50" width="12" height="44" transform="rotate(40 34 -50)"/>
+  </g>
+  <!-- fog -->
+  <rect y="600" width="1920" height="480" fill="url(#fog)"/>
+  <ellipse cx="400" cy="860" rx="700" ry="80" fill="#9DB596" opacity=".08" filter="url(#blur8)"/>
+  <ellipse cx="1500" cy="900" rx="800" ry="90" fill="#9DB596" opacity=".09" filter="url(#blur8)"/>
+</svg>

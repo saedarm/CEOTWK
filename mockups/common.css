@@ -1,0 +1,51 @@
+/* Close Encounters of the Worst Kind: shared mockup tokens. Palette #22 Ammo-8. Fonts: Barlow Condensed (OFL). */
+@font-face { font-family: Display; src: url("../fonts/BarlowCondensed-Bold.ttf"); }
+@font-face { font-family: UI; src: url("../fonts/BarlowCondensed-SemiBold.ttf"); }
+@font-face { font-family: UIR; src: url("../fonts/BarlowCondensed-Medium.ttf"); }
+:root {
+  --bg:#040C06; --surface:#1E3A29; --primary:#89A257; --secondary:#4D8061; --accent:#BEDC7F;
+  --text:#EEFFCC; --muted:#A6B99A; --danger:#E0604A; --success:#6FCF7A; --on-primary:#040C06;
+  --warm:#FFC870; /* scene-only: house lights, never UI */
+  --r:0px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--text); font-family:UI; position:relative; }
+.scene { position:absolute; inset:0; background:url("scene.svg") center/cover; }
+.shade-left { position:absolute; inset:0; background:linear-gradient(90deg, rgba(4,12,6,.94) 0%, rgba(4,12,6,.72) 36%, rgba(4,12,6,0) 62%); }
+.dim { position:absolute; inset:0; background:rgba(4,12,6,.72); }
+.blur { filter:blur(6px) saturate(.7); }
+
+/* signature detail: bio-scan corner brackets */
+.scan { position:relative; }
+.scan::before, .scan::after { content:""; position:absolute; width:18px; height:18px; border:3px solid var(--accent); pointer-events:none; }
+.scan::before { left:-8px; top:-8px; border-right:none; border-bottom:none; }
+.scan::after { right:-8px; bottom:-8px; border-left:none; border-top:none; }
+
+.panel { background:rgba(30,58,41,.86); border-top:1px solid rgba(255,255,255,.08); box-shadow:0 8px 40px rgba(0,0,0,.45); }
+.label { font-family:UI; font-size:22px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); }
+h1 { font-family:Display; font-size:56px; text-transform:uppercase; letter-spacing:1px; }
+h2 { font-family:Display; font-size:40px; text-transform:uppercase; letter-spacing:1px; }
+.body { font-family:UIR; font-size:26px; color:var(--muted); line-height:1.3; }
+
+.btn { height:64px; display:flex; align-items:center; padding:0 32px; font-size:32px; color:var(--text); text-transform:uppercase; letter-spacing:1px; position:relative; }
+.btn + .btn { margin-top:8px; }
+.btn.hero { background:var(--primary); color:var(--on-primary); font-family:Display; height:88px; font-size:40px; }
+.btn.focus { background:rgba(30,58,41,.92); transform:translateX(6px) scale(1.03); transform-origin:left; box-shadow:0 8px 32px rgba(0,0,0,.45); }
+.btn.hero.focus { background:var(--primary); }
+.btn .sub { margin-left:auto; font-family:UIR; font-size:22px; color:var(--muted); text-transform:none; letter-spacing:0; }
+.btn.hero .sub { color:var(--on-primary); opacity:.75; }
+.btn.quit { color:var(--muted); }
+.btn.danger { color:var(--danger); }
+.btn.fill-danger { background:var(--danger); color:var(--bg); font-family:Display; }
+.btn.outline { box-shadow:inset 0 0 0 2px var(--secondary); }
+.gap { height:24px; }
+
+.prompts { position:absolute; right:96px; bottom:64px; display:flex; gap:36px; font-size:24px; color:var(--muted); align-items:center; }
+.k { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; margin-right:12px; font-family:Display; font-size:20px; color:#111; }
+.k.a { background:#6BCB5B; } .k.b { background:#E8574F; } .k.x { background:#4F8BE8; } .k.y { background:#F2C94C; }
+.k.lb { border-radius:8px; width:52px; background:var(--muted); font-size:18px; }
+.help { position:absolute; left:96px; bottom:64px; font-family:UIR; font-size:24px; color:var(--muted); max-width:1000px; }
+.money { position:absolute; right:96px; top:64px; font-family:Display; font-size:36px; display:flex; gap:32px; align-items:center; }
+.money span small { font-family:UI; font-size:22px; color:var(--muted); letter-spacing:3px; margin-right:10px; }
+.bar { height:10px; background:rgba(4,12,6,.7); overflow:hidden; }
+.bar i { display:block; height:100%; background:var(--accent); }

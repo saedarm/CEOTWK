@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Title. Layout B (left list over live scene). Refs: Half-Life 2, Doom Eternal. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+.logo { position:absolute; left:96px; top:96px; font-family:Display; text-transform:uppercase; line-height:.86; }
+.logo .a { font-size:132px; letter-spacing:-1px; }
+.logo .b { font-size:56px; letter-spacing:10px; color:var(--accent); margin-top:16px; }
+.menu { position:absolute; left:96px; top:448px; width:480px; }
+.card { position:absolute; right:96px; bottom:152px; width:520px; padding:32px; }
+.card .big { font-family:Display; font-size:40px; margin:8px 0 4px; text-transform:uppercase; }
+.card .row { display:flex; justify-content:space-between; font-family:UIR; font-size:26px; color:var(--muted); margin-top:8px; }
+.card .row b { font-family:UI; color:var(--text); font-weight:normal; }
+.ok { color:var(--success); }
+.ver { position:absolute; left:96px; bottom:64px; font-family:UIR; font-size:22px; color:var(--muted); opacity:.7; }
+</style></head><body>
+<div class="scene"></div><div class="shade-left"></div>
+<div class="logo"><div class="a">Close<br>Encounters</div><div class="b">of the worst kind</div></div>
+<div class="menu">
+  <div class="btn hero focus scan">Drop In<span class="sub">Threat 2 · new town</span></div>
+  <div class="btn">Mothership</div>
+  <div class="btn">Cheap Drop</div>
+  <div class="gap"></div>
+  <div class="btn">Settings</div>
+  <div class="btn">Credits</div>
+  <div class="gap"></div>
+  <div class="btn quit">Quit</div>
+</div>
+<div class="card panel">
+  <div class="label">Last drop</div>
+  <div class="big ok">Extracted · Maple Hollow</div>
+  <div class="row"><span>Abductee</span><b>Dale, 62, bowling league</b></div>
+  <div class="row"><span>Brought home</span><b>+1,240 credits · 1 schematic</b></div>
+  <div class="row"><span>Deck progress</span><b>Armory Lv 2 · 4 / 6 items</b></div>
+  <div class="bar" style="margin-top:24px"><i style="width:66%"></i></div>
+</div>
+<div class="ver">v0.1.0</div>
+<div class="prompts"><span><span class="k a">A</span>Select</span><span><span class="k b">B</span>Quit</span></div>
+</body></html>
