@@ -62,6 +62,37 @@ func _init() -> void:
 		check(on_street, "seed %d: player spawns on a street tile" % seed)
 		check(t.poles.size() >= 10, "seed %d: %d streetlight poles" % [seed, t.poles.size()])
 
+	print("run_rules")
+	var town := TownGen.generate(42)
+	var r := RunRules.new()
+	r.start(town)
+	var tgt: Vector2 = town.lots[town.target_lot].rect.get_center()
+	check(not r.try_grab(tgt + Vector2(10, 0), tgt), "can't grab from 10 m")
+	check(not r.try_call(tgt), "can't call the ship before grabbing")
+	check(r.try_bio() and r.bio_active(), "Bio-sight turns on")
+	r.tick(RunRules.BIO_DURATION + 0.1)
+	check(not r.bio_active(), "Bio-sight wears off after %ds" % RunRules.BIO_DURATION)
+	check(not r.try_bio(), "Bio-sight is on cooldown")
+	r.tick(RunRules.BIO_COOLDOWN)
+	check(r.try_bio(), "Bio-sight is ready again after the cooldown")
+	check(r.try_grab(tgt + Vector2(2, 0), tgt) and r.phase == RunRules.Phase.CARRY, "grab from 2 m")
+	check(r.speed_mul() < 1.0, "carrying slows you down")
+	check(r.try_call(tgt) and r.beams.size() == RunRules.BEAM_COUNT, "calling the ship lights %d beams" % RunRules.BEAM_COUNT)
+	var far := true
+	for bm in r.beams:
+		far = far and bm.distance_to(tgt) >= RunRules.BEAM_MIN_DIST
+	check(far, "every beam is at least %d m from where you called" % RunRules.BEAM_MIN_DIST)
+	check(r.beams[0].distance_to(r.beams[1]) > 40.0, "the two beams are far apart (%.0f m)" % r.beams[0].distance_to(r.beams[1]))
+	check(not r.check_extract(r.beams[0]), "can't extract while the beams charge")
+	r.tick(RunRules.BEAM_CHARGE)
+	check(not r.check_extract(r.beams[0] + Vector2(10, 0)), "can't extract 10 m from a beam")
+	check(r.check_extract(r.beams[0] + Vector2(1, 0)) and r.phase == RunRules.Phase.EXTRACTED, "extract inside a charged beam")
+	var r2 := RunRules.new()
+	r2.start(town)
+	r2.try_grab(tgt, tgt)
+	r2.try_call(tgt)
+	check(r2.beams == r.beams, "same seed and call spot give the same beams")
+
 	print("kit")
 	var root := Node3D.new()
 	for slot in ["kit_wall_2", "kit_wall_window_2", "kit_wall_door_2", "kit_wall_garage_3", "kit_wall_1"]:

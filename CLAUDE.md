@@ -20,6 +20,8 @@ Godot 4.8 (Forward+), GDScript, Windows desktop. Design: `intent.md`, `plan.md`.
 - Don't add the Poly Haven fir_tree_01 glTF (480 MB). Trees come from Blender.
 - Don't use LightmapGI/VoxelGI: the town is generated per run, so lighting must be real-time (SDFGI).
 - Always run Godot with `timeout`: a script parse error leaves `--script` runs hanging.
+- After adding a new `class_name` script, run the import before the tests, or the class isn't found.
+- Don't position Control nodes with `position` after an anchor preset; set anchors and offsets (see `Hud._pin_right`).
 
 ## Verifying your work
 Run the import and the tests before saying a task is done, and paste the output.

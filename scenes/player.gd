@@ -14,6 +14,7 @@ const LIGHT_LAG := 14.0
 var cam: Camera3D
 var flashlight: SpotLight3D
 var autoplay := false
+var speed_mul := 1.0
 var _pitch := 0.0
 var _bob := 0.0
 
@@ -81,7 +82,7 @@ func _physics_process(dt: float) -> void:
 	else:
 		input.x = float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
 		input.y = float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
-	var speed := SPRINT if Input.is_key_pressed(KEY_SHIFT) else WALK
+	var speed := (SPRINT if Input.is_key_pressed(KEY_SHIFT) else WALK) * speed_mul
 	var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
 	var target := dir * speed
 	velocity.x = move_toward(velocity.x, target.x, ACCEL * dt * speed)
