@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "game": "game-20261219-5148d76e",
+  "sources": {
+    "generated": "made for this game by Tesana's AI generators",
+    "library": "taken from Tesana's asset library",
+    "uploaded": "uploaded by your team",
+    "project": "written in the project (by the game's code or by hand); no generation record"
+  },
+  "counts": {
+    "generated": 18,
+    "library": 0,
+    "uploaded": 0,
+    "project": 2
+  },
+  "assets": [
+    {
+      "path": "assets/audio/voice/commander/voice_call_01.mp3",
+      "kind": "audio",
+      "bytes": 27271,
+      "source": "generated",
+      "prompt": "Commander says if you pass a Skyline, grab him a three-way. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_02.mp3",
+      "kind": "audio",
+      "bytes": 40081,
+      "source": "generated",
+      "prompt": "Command to ground unit. We have your coordinates, and a strong opinion about your parking. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_03.mp3",
+      "kind": "audio",
+      "bytes": 40169,
+      "source": "generated",
+      "prompt": "Reminder: do not eat the local food. Unless it is a Gold Star coney. Then eat two. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_04.mp3",
+      "kind": "audio",
+      "bytes": 36868,
+      "source": "generated",
+      "prompt": "Sensors detect a large angry dog behind you. Or a small couch. Hard to tell. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_05.mp3",
+      "kind": "audio",
+      "bytes": 30838,
+      "source": "generated",
+      "prompt": "Karen from accounting wants to know if the human has a good side. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_06.mp3",
+      "kind": "audio",
+      "bytes": 39144,
+      "source": "generated",
+      "prompt": "Be advised, the beam is running slow today. It is installing an update. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_07.mp3",
+      "kind": "audio",
+      "bytes": 30837,
+      "source": "generated",
+      "prompt": "We sent two saucers. One has the good snacks. Do not ask which. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_call_08.mp3",
+      "kind": "audio",
+      "bytes": 38353,
+      "source": "generated",
+      "prompt": "Please keep the abductee away from the thermostat. The last one set it to sixty-eight. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_hunters.mp3",
+      "kind": "audio",
+      "bytes": 32420,
+      "source": "generated",
+      "prompt": "Oh, and we forgot to mention. The hunters can smell you. Good luck. Over."
+    },
+    {
+      "path": "assets/audio/voice/commander/voice_note.mp3",
+      "kind": "audio",
+      "bytes": 50934,
+      "source": "generated",
+      "prompt": "Field note: not every hunter is the same. Some sprint. Some climb. Some are very, very quiet. Over."
+    },
+    {
+      "path": "assets/ui/app_icon.webp",
+      "kind": "image",
+      "bytes": 66570,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/banner.webp",
+      "kind": "image",
+      "bytes": 63282,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/cover.webp",
+      "kind": "image",
+      "bytes": 120530,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/cover_sm.webp",
+      "kind": "image",
+      "bytes": 39976,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/explore_frame.webp",
+      "kind": "image",
+      "bytes": 46516,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/explore_frame_sm.webp",
+      "kind": "image",
+      "bytes": 9624,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/input.json",
+      "kind": "data",
+      "bytes": 45,
+      "source": "project"
+    },
+    {
+      "path": "assets/ui/multiplayer.json",
+      "kind": "data",
+      "bytes": 69,
+      "source": "project"
+    },
+    {
+      "path": "assets/ui/title_poster.webp",
+      "kind": "image",
+      "bytes": 36254,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/title_poster_sm.webp",
+      "kind": "image",
+      "bytes": 7074,
+      "source": "generated",
+      "role": "store art"
+    }
+  ]
+}

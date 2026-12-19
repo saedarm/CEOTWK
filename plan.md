@@ -51,6 +51,26 @@ No addons, no C#, no extra projects. Godot's export templates are the only downl
 
 Each step ends with a playable build.
 
+### Taking from the Tesana version (reference/tesana/)
+Sam built a browser version with Tesana (three.js + TypeScript). Its source is in `reference/tesana/src/` as a design reference. We port its mechanics and numbers into Godot; we don't copy its code or its look (flat colours, canvas textures). Its tuning constants are in `src/data.ts` (`T`).
+
+| Tesana feature | Where in their code | Goes into step |
+|---|---|---|
+| Scent trail: breadcrumbs every 1.1 m, fade after 46 s | `main.ts updateTrail`, `actors.ts Hunter` | 6 |
+| 4 hunter kinds: tracker, sprinter (bursts + shriek), creeper (silent, lunges), climber (hops fences) | `actors.ts Hunter` | 6 |
+| Hunters arrive 2 at call, then 1 every 22 s, max 4 | `main.ts applyCall/spawnHunter` | 6 |
+| Sit still in a bush 2.5 s and the trail goes cold | `main.ts updateTrail` | 6 |
+| Cop cars drive the grid after the call; spotlight sweeps; 1 s in the beam = spotted, hunters rush to that spot | `actors.ts CopCar`, `main.ts onSpotted` | 6 |
+| Heartbeat and red vignette scale with nearest hunter | `audio.ts setThreat`, `ui.ts setDanger` | 6 |
+| Target hides behind a bush instead of running (75%), some bolt when found | `actors.ts Person hide` | 6 |
+| Beams stay open 90 s, then leave; call again | `main.ts updateBeams` | 6 |
+| Neighbours with garden hoses: soak slows you and makes the flashlight flicker | `actors.ts Person hose` | 9 |
+| People at windows wave, or shake fists after a scare; speech bubbles | `actors.ts WindowWaver`, `data.ts` line pools | 9 |
+| Grabbing the wrong person gets a Mothership put-down | `main.ts interact` | 3 (small add) |
+| Yard loot (radio, microwave, wire, gnome, battery), 4-slot backpack, 1 pouch slot, keys 1-5 | `main.ts interact/toPouch/finish` | 5 |
+| 6 upgrades bought with scrap (bio length, cooldown, legs, flashlight, backpack, quiet soles) | `data.ts UPGRADES` | 5 / 7 |
+| Online co-op and rival race, up to 4 | `online.ts` | not in v1 (intent.md: solo) |
+
 ## Risks / things likely to break
 - **Navmesh on a generated town.** Baking at runtime takes time on big maps. Keep the town to about 6x6 blocks and bake once on load behind the drop cutscene.
 - **Performance with many shadowed lights.** Street lights get shadows off; only flashlights, searchlights and the beam cast shadows.

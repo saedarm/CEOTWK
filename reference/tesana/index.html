@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Close Encounters of the Worst Kind</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050a08; overflow: hidden; }
+  #game { position: fixed; inset: 0; }
+  #game canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="game"></div>
+<script data-tesana-bootstrap type="application/json" id="tesana-bootstrap-data">{"gameId": "b6c342b4-3d07-422a-b1c3-657969bcf0be", "endpoint": "https://d3cbjx3gy93tul.cloudfront.net"}</script>
+<script data-tesana-bootstrap>
+  // Set the bootstrap BEFORE the SDK loads: its init() reads this
+  // synchronously. Reversing these two tags silently forces the SDK
+  // into its offline path.
+  (function () {
+    try {
+      var d = document.getElementById('tesana-bootstrap-data');
+      var cfg = d ? JSON.parse(d.textContent || '{}') : {};
+      window.__TESANA__ = Object.assign({}, window.__TESANA__ || {}, cfg);
+    } catch (e) { /* malformed bootstrap: the SDK's own offline path takes over */ }
+  })();
+</script>
+<script data-tesana-bootstrap src="https://unpkg.com/@tesana/sdk@1.7.0/dist/tesana.iife.js"></script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
