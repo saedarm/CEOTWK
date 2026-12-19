@@ -56,12 +56,12 @@ Sam built a browser version with Tesana (three.js + TypeScript). Its source is i
 
 | Tesana feature | Where in their code | Goes into step |
 |---|---|---|
-| Scent trail: breadcrumbs every 1.1 m, fade after 46 s | `main.ts updateTrail`, `actors.ts Hunter` | 6 |
-| 4 hunter kinds: tracker, sprinter (bursts + shriek), creeper (silent, lunges), climber (hops fences) | `actors.ts Hunter` | 6 |
-| Hunters arrive 2 at call, then 1 every 22 s, max 4 | `main.ts applyCall/spawnHunter` | 6 |
-| Sit still in a bush 2.5 s and the trail goes cold | `main.ts updateTrail` | 6 |
-| Cop cars drive the grid after the call; spotlight sweeps; 1 s in the beam = spotted, hunters rush to that spot | `actors.ts CopCar`, `main.ts onSpotted` | 6 |
-| Heartbeat and red vignette scale with nearest hunter | `audio.ts setThreat`, `ui.ts setDanger` | 6 |
+| Scent trail: breadcrumbs every 1.1 m, fade after 46 s | `main.ts updateTrail`, `actors.ts Hunter` | 6 (done) |
+| 4 hunter kinds: tracker, sprinter (bursts + shriek), creeper (silent, lunges), climber (hops fences) | `actors.ts Hunter` | 6 (done) |
+| Hunters arrive 2 at call, then 1 every 22 s, max 4 | `main.ts applyCall/spawnHunter` | 6 (done) |
+| Sit still in a bush 2.5 s and the trail goes cold | `main.ts updateTrail` | 6 (done) |
+| Cop cars drive the grid after the call; spotlight sweeps; 1 s in the beam = spotted, hunters rush to that spot | `actors.ts CopCar`, `main.ts onSpotted` | 6 (done) |
+| Heartbeat and red vignette scale with nearest hunter | `audio.ts setThreat`, `ui.ts setDanger` | 6 (done) |
 | Target hides behind a bush instead of running (75%), some bolt when found | `actors.ts Person hide` | 6 |
 | Beams stay open 90 s, then leave; call again | `main.ts updateBeams` | 6 |
 | Neighbours with garden hoses: soak slows you and makes the flashlight flicker | `actors.ts Person hose` | 9 |

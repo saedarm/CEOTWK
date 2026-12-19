@@ -4,7 +4,7 @@ extends RefCounted
 ## ship and extracting. The scene feeds it positions; it never touches nodes.
 ## Things that happen are appended to `events` for the HUD and sound to read and clear.
 
-enum Phase { HUNT, CARRY, CALLED, EXTRACTED }
+enum Phase { HUNT, CARRY, CALLED, EXTRACTED, CAUGHT }
 
 const BIO_DURATION := 6.0
 const BIO_COOLDOWN := 20.0       # from the moment it's used
@@ -50,8 +50,21 @@ func bio_active() -> bool:
 	return bio_left > 0.0
 
 
+func over() -> bool:
+	return phase in [Phase.EXTRACTED, Phase.CAUGHT]
+
+
+## A hunter got you. The run ends; nothing comes home.
+func caught() -> void:
+	if over():
+		return
+	phase = Phase.CAUGHT
+	extract_time = time
+	events.append("caught")
+
+
 func try_bio() -> bool:
-	if bio_cooldown > 0.0 or phase == Phase.EXTRACTED:
+	if bio_cooldown > 0.0 or over():
 		events.append("denied")
 		return false
 	bio_left = BIO_DURATION

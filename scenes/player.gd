@@ -21,6 +21,7 @@ var _bob := 0.0
 
 func _init() -> void:
 	name = "Player"
+	floor_max_angle = deg_to_rad(60.0)   # step up 15 cm curbs; walls and porches still block
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.35

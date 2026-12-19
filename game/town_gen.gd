@@ -52,6 +52,7 @@ static func generate(seed: int, blocks_x := 3, blocks_z := 2) -> Dictionary:
 		"lots": [],
 		"poles": [],     # {pos: Vector2, broken: bool}
 		"hydrants": [],
+		"bushes": [],    # {pos: Vector2, r: float}  hiding spots; no collision
 		"trees": [],     # {pos: Vector2, kind: "pine"|"maple", h: float}
 		"spawn": Vector3.ZERO,
 		"spawn_yaw": 0.0,
@@ -122,7 +123,7 @@ static func generate(seed: int, blocks_x := 3, blocks_z := 2) -> Dictionary:
 		else:
 			p = Vector2(-depth, u - 2 * w - d)
 		t.trees.append({"pos": p, "kind": "pine", "h": rng.randf_range(12, 19)})
-	# Player spawn: sidewalk at the north-west intersection, looking east down the first street.
+	_bushes(t, seed)
 	# Player spawn: sidewalk near the north-west corner, looking east down the street toward the houses.
 	t.spawn = Vector3(STREET * 0.5 + ROAD * 0.5 + 1.0, 0.15, STREET * 0.5 + ROAD * 0.5 + 1.0)
 	t.spawn_yaw = -PI * 0.5 - 0.35
@@ -214,6 +215,30 @@ static func _yard(rng: RandomNumberGenerator, lot: Dictionary, t: Dictionary) ->
 	if rng.randf() < 0.4:
 		var hx := rect.position.x + 0.6 if rng.randf() < 0.5 else rect.end.x - 0.6
 		lot.props.append({"slot": "prop_hedge", "pos": Vector2(hx, rect.get_center().y), "len": rect.size.y - 6.0})
+
+
+## Foundation shrubs along each house front (kept clear of the door) and a few clumps in
+## empty lots. Own RNG so adding them didn't change any existing town layout.
+static func _bushes(t: Dictionary, seed: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed * 7 + 3
+	for lot in t.lots:
+		var h = lot.house
+		if h == null:
+			for k in 2:
+				var r: Rect2 = lot.rect.grow(-4.0)
+				t.bushes.append({"pos": Vector2(rng.randf_range(r.position.x, r.end.x), rng.randf_range(r.position.y, r.end.y)),
+						"r": rng.randf_range(1.0, 1.5)})
+			continue
+		var door_x: float = -h.width * 0.5 + 2.0 * h.door_at + 1.0
+		var x: float = -h.width * 0.5 + 1.0
+		while x < h.width * 0.5 - 0.8:
+			var r := rng.randf_range(0.75, 1.05)
+			if absf(x - door_x) > 1.4 + r and rng.randf() < 0.7:
+				var local := Vector3(x, 0, h.depth * 0.5 + 0.2 + r)
+				var w := Basis(Vector3.UP, h.yaw) * local
+				t.bushes.append({"pos": h.center + Vector2(w.x, w.z), "r": r})
+			x += rng.randf_range(1.8, 2.6)
 
 
 static func _near_intersection(p: Vector2, bx: int, bz: int, r: float) -> bool:

@@ -21,6 +21,8 @@ Godot 4.8 (Forward+), GDScript, Windows desktop. Design: `intent.md`, `plan.md`.
 - Don't use LightmapGI/VoxelGI: the town is generated per run, so lighting must be real-time (SDFGI).
 - Always run Godot with `timeout`: a script parse error leaves `--script` runs hanging.
 - After adding a new `class_name` script, run the import before the tests, or the class isn't found.
+- Don't name a static helper `_get`, `_set` or `_init` in a RefCounted script: they clash with Object's virtuals and the class fails to load.
+- `--shot` needs a renderer (xvfb); for headless behaviour checks use `--fixed-fps 60 --quit-after N` with `--log`.
 - Don't position Control nodes with `position` after an anchor preset; set anchors and offsets (see `Hud._pin_right`).
 
 ## Verifying your work

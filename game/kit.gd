@@ -118,17 +118,69 @@ static func placeholder(slot: String) -> Mesh:
 			b.cyl(Surf.TRIM, Vector3(0, 0, 0), 0.28, 0.9, 12)
 		"street_hydrant":
 			b.cyl(Surf.DOOR, Vector3(0, 0, 0), 0.12, 0.8, 10)
+		"char_hunter":
+			_hunter(b)
+		"veh_cruiser":
+			_cruiser(b)
 		_:
 			b.box(Surf.TRIM, Vector3(-0.5, 0, -0.5), Vector3(0.5, 1, 0.5))
-	var mesh := b.commit({
+	var mats := {
 		Surf.SIDING: Mats.siding("beige_wall_001", Color.WHITE),
 		Surf.TRIM: Mats.trim(),
 		Surf.GLASS: Mats.glass_dark(),
 		Surf.DOOR: Mats.flat(Color(0.3, 0.04, 0.03), 0.5),
 		Surf.GARAGE: Mats.flat(Color(0.62, 0.62, 0.6), 0.65),
-	})
+	}
+	mats.merge(slot_mats(slot), true)
+	var mesh := b.commit(mats)
 	_mesh_cache[slot] = mesh
 	return mesh
+
+
+## Per-slot materials for placeholders that aren't houses (same Surf indices).
+static func slot_mats(slot: String) -> Dictionary:
+	match slot:
+		"char_hunter":
+			return {Surf.SIDING: Mats.hunter_hide(), Surf.TRIM: Mats.bone(),
+					Surf.GLASS: Mats.glow(Color(1.0, 0.45, 0.1), 6.0)}
+		"veh_cruiser":
+			return {Surf.SIDING: Mats.flat(Color(0.02, 0.022, 0.025), 0.35, 0.6), Surf.TRIM: Mats.flat(Color(0.8, 0.8, 0.78), 0.4),
+					Surf.DOOR: Mats.flat(Color(0.01, 0.01, 0.01), 0.9), Surf.GARAGE: Mats.flat(Color(0.15, 0.15, 0.17), 0.3)}
+	return {}
+
+
+## Hunter stand-in (BLENDER_GUIDE: char_hunter, 2.6 m). Faces +Z. Lanky, hunched, legs bent
+## backwards, long arms with hooks, bone plates, no eyes: a vertical heat-pit slit (GLASS).
+static func _hunter(b: MeshBuilder) -> void:
+	for sx: float in [-1.0, 1.0]:
+		var x := 0.15 * sx
+		b.box(Surf.SIDING, Vector3(x - 0.07, 0, -0.05), Vector3(x + 0.07, 0.08, 0.26))          # foot
+		b.box(Surf.SIDING, Vector3(x - 0.05, 0.06, -0.26), Vector3(x + 0.05, 0.72, -0.14))      # shin, swept back
+		b.box(Surf.SIDING, Vector3(x - 0.07, 0.68, -0.24), Vector3(x + 0.07, 0.84, -0.04))      # hock
+		b.box(Surf.SIDING, Vector3(x - 0.07, 0.8, -0.1), Vector3(x + 0.07, 1.3, 0.04))          # thigh
+		var ax := 0.31 * sx
+		b.box(Surf.SIDING, Vector3(ax - 0.045, 0.78, 0.0), Vector3(ax + 0.045, 2.06, 0.1))      # arm
+		b.box(Surf.TRIM, Vector3(ax - 0.035, 0.5, 0.06), Vector3(ax + 0.035, 0.8, 0.18))        # hook
+		b.box(Surf.TRIM, Vector3(0.19 * sx - 0.1, 2.04, -0.06), Vector3(0.19 * sx + 0.1, 2.15, 0.22))  # shoulder plate
+	b.box(Surf.SIDING, Vector3(-0.22, 1.24, -0.14), Vector3(0.22, 1.44, 0.1))     # hips
+	b.box(Surf.SIDING, Vector3(-0.2, 1.42, -0.08), Vector3(0.2, 2.12, 0.2))       # torso, hunched forward
+	b.box(Surf.TRIM, Vector3(-0.16, 1.72, 0.2), Vector3(0.16, 2.06, 0.25))        # chest plate
+	b.box(Surf.SIDING, Vector3(-0.06, 2.1, 0.1), Vector3(0.06, 2.3, 0.24))        # neck
+	b.box(Surf.SIDING, Vector3(-0.12, 2.24, 0.1), Vector3(0.12, 2.6, 0.46))       # long head
+	b.box(Surf.TRIM, Vector3(-0.13, 2.5, 0.08), Vector3(0.13, 2.62, 0.4))         # crown plate
+	b.box(Surf.GLASS, Vector3(-0.018, 2.32, 0.46), Vector3(0.018, 2.54, 0.48))    # heat-pit slit
+
+
+## Sheriff's cruiser stand-in (veh_cruiser). Faces +Z. Black and white, no markings.
+static func _cruiser(b: MeshBuilder) -> void:
+	for wx: float in [-0.86, 0.72]:
+		for wz: float in [-1.5, 1.4]:
+			b.box(Surf.DOOR, Vector3(wx, 0, wz - 0.34), Vector3(wx + 0.14, 0.66, wz + 0.34))
+	b.box(Surf.SIDING, Vector3(-0.9, 0.32, -2.45), Vector3(0.9, 1.02, 2.45))      # body
+	b.box(Surf.TRIM, Vector3(-0.91, 0.45, -0.95), Vector3(0.91, 0.96, 0.85))      # white doors
+	b.box(Surf.SIDING, Vector3(-0.8, 1.02, -1.15), Vector3(0.8, 1.56, 0.7))       # cabin
+	b.box(Surf.GLASS, Vector3(-0.81, 1.08, -1.05), Vector3(0.81, 1.5, 0.6))       # windows
+	b.box(Surf.GARAGE, Vector3(-0.6, 1.56, -0.4), Vector3(0.6, 1.7, -0.1))        # light bar base
 
 
 static func _wall_with_opening(b: MeshBuilder, w: float, x0: float, x1: float, y0: float, y1: float) -> void:

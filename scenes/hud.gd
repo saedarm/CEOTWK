@@ -30,7 +30,13 @@ var tint: ColorRect
 var crosshair: Label
 var results: Control
 var marker: Label
+var vignette: TextureRect
+var cover: Label
+var note_label: Label
+var detect_box: VBoxContainer
+var detect_fill: ColorRect
 var _call_left := 0.0
+var _note_left := 0.0
 
 
 func _ready() -> void:
@@ -41,6 +47,24 @@ func _ready() -> void:
 	tint.set_anchors_preset(Control.PRESET_FULL_RECT)
 	tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(tint)
+	# Red edges that close in as a hunter gets near.
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.66, 1.0])
+	g.colors = PackedColorArray([Color(0.6, 0, 0.04, 0), Color(0.6, 0, 0.04, 0), Color(0.6, 0, 0.04, 0.85)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	gt.width = 256
+	gt.height = 256
+	vignette = TextureRect.new()
+	vignette.texture = gt
+	vignette.stretch_mode = TextureRect.STRETCH_SCALE
+	vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vignette.modulate.a = 0.0
+	add_child(vignette)
 
 	var tl := _panel(Vector2(48, 32))
 	var v := VBoxContainer.new()
@@ -104,6 +128,31 @@ func _ready() -> void:
 	marker.add_theme_constant_override("outline_size", 6)
 	marker.visible = false
 	add_child(marker)
+
+	note_label = _centre_label(_ui, 24, ACCENT, 112)
+	cover = _centre_label(_display, 26, SUCCESS, 150)
+	cover.text = "IN COVER"
+	cover.visible = false
+
+	detect_box = VBoxContainer.new()
+	detect_box.anchor_left = 0.5
+	detect_box.anchor_right = 0.5
+	detect_box.offset_left = -140
+	detect_box.offset_right = 140
+	detect_box.offset_top = 120
+	detect_box.visible = false
+	add_child(detect_box)
+	var dl := _label("SPOTLIGHT ON YOU", _display, 24, DANGER)
+	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	detect_box.add_child(dl)
+	var dtrack := ColorRect.new()
+	dtrack.color = Color(BG, 0.7)
+	dtrack.custom_minimum_size = Vector2(280, 10)
+	detect_box.add_child(dtrack)
+	detect_fill = ColorRect.new()
+	detect_fill.color = DANGER
+	detect_fill.size = Vector2(0, 10)
+	dtrack.add_child(detect_fill)
 
 	crosshair = _label("+", _ui, 22, Color(TEXT, 0.8))
 	crosshair.anchor_left = 0.5
@@ -199,6 +248,45 @@ func mark(show: bool, screen: Vector2, text: String) -> void:
 		marker.position = screen - Vector2(marker.size.x * 0.5, marker.size.y)
 
 
+## A label centred horizontally, `from_bottom` px above the bottom edge.
+func _centre_label(font: Font, size: int, color: Color, from_bottom: float) -> Label:
+	var l := _label("", font, size, color)
+	l.anchor_left = 0.5
+	l.anchor_right = 0.5
+	l.anchor_top = 1.0
+	l.anchor_bottom = 1.0
+	l.offset_left = -400
+	l.offset_right = 400
+	l.offset_top = -from_bottom
+	l.offset_bottom = -from_bottom
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_outline_color", Color(BG, 0.9))
+	l.add_theme_constant_override("outline_size", 6)
+	add_child(l)
+	return l
+
+
+func set_danger(v: float) -> void:
+	vignette.modulate.a = clampf(v, 0.0, 1.0)
+
+
+func set_cover(on: bool) -> void:
+	cover.visible = on
+
+
+func set_detect(v: float) -> void:
+	detect_box.visible = v > 0.02
+	detect_fill.size.x = 280.0 * clampf(v, 0.0, 1.0)
+
+
+## Short line near the bottom (instincts, warnings).
+func note(text: String, secs := 3.5, color := ACCENT) -> void:
+	note_label.text = text
+	note_label.add_theme_color_override("font_color", color)
+	note_label.visible = true
+	_note_left = secs
+
+
 func set_prompt(text: String) -> void:
 	prompt.text = text
 
@@ -210,6 +298,10 @@ func phone(text: String, secs := 7.0) -> void:
 
 
 func _process(dt: float) -> void:
+	if _note_left > 0.0:
+		_note_left -= dt
+		if _note_left <= 0.0:
+			note_label.visible = false
 	if _call_left > 0.0:
 		_call_left -= dt
 		if _call_left <= 0.0:
@@ -217,8 +309,17 @@ func _process(dt: float) -> void:
 
 
 func show_results(town_name: String, abductee: String, secs: float) -> void:
+	_end_screen("EXTRACTED", SUCCESS, town_name, secs, ["Abductee   %s" % abductee, "Brought home in one piece. Mostly."])
+
+
+func show_caught(town_name: String, abductee: String, secs: float, by: String) -> void:
+	_end_screen("CAUGHT", DANGER, town_name, secs, ["A %s caught your scent." % by,
+			"%s got away. Nothing came home." % abductee.get_slice(",", 0) if abductee != "" else "Nothing came home."])
+
+
+func _end_screen(title: String, color: Color, town_name: String, secs: float, lines: Array) -> void:
 	for c in get_children():
-		if c != tint:
+		if c != tint and c != vignette:
 			c.visible = false
 	tint.color = Color(BG, 0.72)
 	results = Control.new()
@@ -227,13 +328,13 @@ func show_results(town_name: String, abductee: String, secs: float) -> void:
 	var v := VBoxContainer.new()
 	v.position = Vector2(96, 96)
 	results.add_child(v)
-	v.add_child(_label("EXTRACTED", _display, 120, SUCCESS))
+	v.add_child(_label(title, _display, 120, color))
 	v.add_child(_label("%s  ·  %d:%02d" % [town_name.to_upper(), int(secs) / 60, int(secs) % 60], _ui, 30, MUTED))
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, 40)
 	v.add_child(gap)
-	v.add_child(_label("Abductee   %s" % abductee, _ui, 30, TEXT))
-	v.add_child(_label("Brought home in one piece. Mostly.", _ui, 26, MUTED))
+	v.add_child(_label(lines[0], _ui, 30, TEXT))
+	v.add_child(_label(lines[1], _ui, 26, MUTED))
 	var gap2 := Control.new()
 	gap2.custom_minimum_size = Vector2(0, 60)
 	v.add_child(gap2)

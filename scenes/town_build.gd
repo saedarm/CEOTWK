@@ -25,7 +25,38 @@ static func build(t: Dictionary, root: Node3D) -> Dictionary:
 	for p in t.hydrants:
 		Kit.spawn("street_hydrant", root, Transform3D(Basis(), Vector3(p.x, 0.15, p.y)))
 	_trees(t, root)
+	_bushes(t, root)
 	return out
+
+
+## Shrubs you can crouch in. Two or three squashed blobs each; no collision, you walk into them.
+static func _bushes(t: Dictionary, root: Node3D) -> void:
+	var blob := SphereMesh.new()
+	blob.radius = 1.0
+	blob.height = 2.0
+	blob.radial_segments = 10
+	blob.rings = 6
+	blob.material = Mats.bush()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = t.seed + 13
+	var xf: Array[Transform3D] = []
+	for b in t.bushes:
+		var r: float = b.r
+		for k in 3:
+			var off := Vector3(rng.randf_range(-0.35, 0.35) * r, 0.0, rng.randf_range(-0.35, 0.35) * r)
+			var s := r * rng.randf_range(0.7, 0.95)
+			xf.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s * 0.75, s)),
+					Vector3(b.pos.x, s * 0.55, b.pos.y) + off))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = blob
+	mm.instance_count = xf.size()
+	for i in xf.size():
+		mm.set_instance_transform(i, xf[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "Bushes"
+	mmi.multimesh = mm
+	root.add_child(mmi)
 
 
 # --- ground and streets ---------------------------------------------------

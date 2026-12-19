@@ -95,3 +95,12 @@ static func glass_lit() -> StandardMaterial3D:
 
 static func glass_tv() -> StandardMaterial3D:
 	return glow(Color(0.35, 0.5, 1.0), 1.2, Color(0.02, 0.03, 0.05))
+
+static func hunter_hide() -> StandardMaterial3D:
+	return flat(Color(0.13, 0.16, 0.13), 0.55, 0.1)
+
+static func bone() -> StandardMaterial3D:
+	return flat(Color(0.7, 0.67, 0.58), 0.45)
+
+static func bush() -> StandardMaterial3D:
+	return flat(Color(0.03, 0.06, 0.03), 0.95)
