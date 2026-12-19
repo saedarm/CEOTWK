@@ -115,7 +115,7 @@ Checks the danger rules (crumb spacing and fade, the trail going cold in a bush,
 | `intent.md`, `plan.md` | The idea and the build plan |
 | `BLENDER_GUIDE.md` | How every model gets built and dropped in (slot names, sizes, budgets, order) |
 | `mockups/` | Menu/HUD mockups and the Blender look-dev render |
-| `CREDITS.md` | Asset credits (all CC0) |
+| `CREDITS.md` | Asset credits (Poly Haven CC0, plus the Tesana-generated voice lines and art) |
 
 ## Next
 
@@ -125,4 +125,4 @@ Checks the danger rules (crumb spacing and fade, the trail going cold in a bush,
 
 ## Not in this version
 
-Loot, weapons, the hub and menus, sound, house interiors, animated characters (townies are capsules), and a Windows export build.
+Loot, weapons, the hub and menus, recorded sound effects, house interiors, animated characters (townies are capsules), and a Windows export build.
